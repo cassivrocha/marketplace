@@ -1,0 +1,158 @@
+/* ========================================================
+   PreçoFácil Marketplace - Estilos Responsivos
+   Breakpoints: 1024px, 768px, 480px
+   ======================================================== */
+
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .catalog-layout {
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+  }
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .product-detail-main {
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    padding: 20px;
+  }
+  .hero-slider-container {
+    height: 340px;
+  }
+  .hero-title {
+    font-size: 28px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar-info {
+    display: none;
+  }
+  .header-main .container {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .header-location {
+    display: none;
+  }
+  .search-wrapper {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+  }
+  .action-btn span {
+    display: none;
+  }
+  .action-btn {
+    padding: 8px;
+  }
+
+  /* Slider Mobile */
+  .hero-slider-container {
+    height: 300px;
+  }
+  .hero-slide {
+    padding: 0 24px;
+  }
+  .hero-title {
+    font-size: 22px;
+  }
+  .hero-subtitle {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .hero-price {
+    font-size: 24px;
+  }
+
+  /* Catálogo e Filtros */
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+  .filters-sidebar {
+    display: none; /* Ativado via botão mobile */
+  }
+  .filters-sidebar.mobile-open {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2500;
+    overflow-y: auto;
+    border-radius: 0;
+  }
+  .btn-mobile-filter {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-light);
+    color: var(--primary-blue);
+    padding: 8px 14px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .card-top {
+    height: 160px;
+  }
+  .product-card-img {
+    max-height: 140px;
+  }
+  .product-name {
+    font-size: 13px;
+    height: 36px;
+  }
+  .price-current {
+    font-size: 17px;
+  }
+
+  /* Detalhes do Produto */
+  .product-detail-main {
+    grid-template-columns: 1fr;
+  }
+  .main-img-box {
+    height: 300px;
+  }
+  .comparison-table {
+    display: block;
+    overflow-x: auto;
+  }
+  .history-bars {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+}

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PreçoFácil - O Seu Comparador Inteligente de Preços e Marketplace</title>
+  <meta name="description" content="Compare preços entre as maiores lojas do Brasil: Amazon, Magazine Luiza, KaBuM, Mercado Livre e economize até 70% nas melhores marcas!">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Customizado -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Topbar com avisos -->
+  <div class="topbar-info">
+    <div class="container">
+      <span><i class="fa-solid fa-shield-halved"></i> Comparador 100% Gratuito e Seguro</span>
+      <span>Economize tempo e dinheiro comparando mais de 30 lojas</span>
+      <span><i class="fa-solid fa-headset"></i> <a href="contact.html">Central de Ajuda</a></span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal -->
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container">
+        
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-tag"></i></div>
+          Preço<span>Fácil</span>
+        </a>
+
+        <!-- Localização -->
+        <div class="header-location" title="Alterar CEP de entrega">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <span>Enviar para</span>
+            <strong>São Paulo 01310-100</strong>
+          </div>
+        </div>
+
+        <!-- Barra de Busca Central -->
+        <div class="search-wrapper">
+          <div class="search-bar">
+            <input type="text" id="search-input" class="search-input" placeholder="O que você está procurando? (Ex: Galaxy S24, PS5, Smart TV...)" autocomplete="off">
+            <button class="search-btn" id="btn-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Buscar</span>
+            </button>
+          </div>
+          <!-- Menu suspenso de sugestões e histórico -->
+          <div class="search-suggestions" id="search-suggestions"></div>
+        </div>
+
+        <!-- Ações do Usuário -->
+        <div class="header-actions">
+          <a href="contact.html" class="action-btn" title="Minha Conta">
+            <div class="action-icon-wrap"><i class="fa-regular fa-user"></i></div>
+            <span>Minha Conta</span>
+          </a>
+
+          <a href="favorites.html" class="action-btn" title="Meus Favoritos">
+            <div class="action-icon-wrap">
+              <i class="fa-regular fa-heart"></i>
+              <span class="badge-count" id="fav-count-badge" style="display: none;">0</span>
+            </div>
+            <span>Favoritos</span>
+          </a>
+
+          <button class="action-btn" onclick="cartManager.openDrawer()" title="Carrinho de Compras">
+            <div class="action-icon-wrap">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="badge-count" id="cart-count-badge" style="display: none;">0</span>
+            </div>
+            <span>Carrinho</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Menu Horizontal de Categorias -->
+    <nav class="nav-categories" aria-label="Categorias de Produtos">
+      <div class="container" id="nav-categories-container">
+        <a href="index.html" class="nav-cat-item active" data-cat="todas">
+          <i class="fa-solid fa-border-all"></i> Todas as Categorias
+        </a>
+        <a href="ofertas.html" class="nav-cat-item nav-deal-highlight">
+          <i class="fa-solid fa-fire"></i> Super Ofertas
+        </a>
+        <!-- Preenchido dinamicamente via JS com as 11 categorias comerciais -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Banner Carrossel Principal -->
+  <section class="hero-slider-section">
+    <div class="container">
+      <div class="hero-slider-container">
+        
+        <!-- Slide 1 -->
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=1400&auto=format&fit=crop&q=80');">
+          <div class="hero-slide-content">
+            <span class="hero-tag">Menor Preço Garantido</span>
+            <h1 class="hero-title">Samsung Galaxy S24 Ultra 256GB</h1>
+            <p class="hero-subtitle">Compare preços em 4 lojas e economize mais de R$ 3.100 na compra do melhor smartphone do ano.</p>
+            <div class="hero-price-box">
+              <span class="hero-from">De R$ 8.999,00</span>
+              <span class="hero-price">Por R$ 5.899,00</span>
+            </div>
+            <a href="product.html?id=1" class="btn-primary-hero">
+              <i class="fa-solid fa-chart-line"></i> Comparar Lojas
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=1400&auto=format&fit=crop&q=80');">
+          <div class="hero-slide-content">
+            <span class="hero-tag">Mundo Gamer</span>
+            <h2 class="hero-title">PlayStation 5 Slim com 2 Jogos</h2>
+            <p class="hero-subtitle">Nova edição mais leve com 1TB SSD e suporte a gráficos Ray Tracing em 4K 120 FPS.</p>
+            <div class="hero-price-box">
+              <span class="hero-from">De R$ 3.999,00</span>
+              <span class="hero-price">Por R$ 3.299,00</span>
+            </div>
+            <a href="product.html?id=14" class="btn-primary-hero">
+              <i class="fa-solid fa-bolt"></i> Ver Menor Oferta
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1400&auto=format&fit=crop&q=80');">
+          <div class="hero-slide-content">
+            <span class="hero-tag">Até 40% OFF</span>
+            <h2 class="hero-title">Smart TV 55" Samsung OLED 4K</h2>
+            <p class="hero-subtitle">Taxa de atualização de 144Hz, pretos puros e som imersivo Dolby Atmos.</p>
+            <div class="hero-price-box">
+              <span class="hero-from">De R$ 7.999,00</span>
+              <span class="hero-price">Por R$ 4.799,00</span>
+            </div>
+            <a href="product.html?id=7" class="btn-primary-hero">
+              <i class="fa-solid fa-cart-shopping"></i> Aproveitar Desconto
+            </a>
+          </div>
+        </div>
+
+        <!-- Setas de navegação -->
+        <button class="slider-arrow prev" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="slider-arrow next" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button>
+
+        <!-- Indicadores -->
+        <div class="slider-dots">
+          <div class="slider-dot active"></div>
+          <div class="slider-dot"></div>
+          <div class="slider-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais e Benefícios -->
+  <section class="features-strip">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <div class="feature-text">
+            <h4>Comparação Real</h4>
+            <p>Monitore lojas como Amazon, Magalu e KaBuM</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-chart-column"></i></div>
+          <div class="feature-text">
+            <h4>Histórico de Preços</h4>
+            <p>Descubra se o desconto é realmente vantajoso</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-bell"></i></div>
+          <div class="feature-text">
+            <h4>Alerta de Desconto</h4>
+            <p>Ofertas atualizadas em tempo real</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-truck-shield"></i></div>
+          <div class="feature-text">
+            <h4>Frete Comparado</h4>
+            <p>Veja quem entrega mais rápido no seu CEP</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Ofertas do Dia -->
+  <section class="section-deals">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-fire-flame-curved"></i> Ofertas Relâmpago do Dia
+          <span class="badge-timer"><i class="fa-regular fa-clock"></i> Termina em 08h 42m</span>
+        </h2>
+        <a href="ofertas.html" class="view-all-link">Ver todas as ofertas <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="deals-grid">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Principal de Catálogo com Filtros Laterais -->
+  <main class="container" id="catalog-section">
+    <div class="catalog-layout">
+      
+      <!-- Barra Lateral de Filtros -->
+      <aside class="filters-sidebar" id="filters-sidebar">
+        <div class="filters-header">
+          <h3><i class="fa-solid fa-sliders"></i> Filtros</h3>
+          <button class="btn-clear-filters" id="btn-reset-filters">Limpar tudo</button>
+        </div>
+
+        <!-- Filtro por Categoria -->
+        <div class="filter-group">
+          <div class="filter-title">Categorias</div>
+          <div class="filter-options" id="filter-categories-list">
+            <!-- Gerado via JS -->
+          </div>
+        </div>
+
+        <!-- Filtro por Faixa de Preço -->
+        <div class="filter-group">
+          <div class="filter-title">Faixa de Preço (R$)</div>
+          <div class="price-inputs">
+            <input type="number" id="filter-price-min" class="price-input-box" placeholder="Mínimo">
+            <span>até</span>
+            <input type="number" id="filter-price-max" class="price-input-box" placeholder="Máximo">
+          </div>
+          <button class="btn-apply-price" id="btn-apply-price" style="width: 100%; margin-top: 8px;">Filtrar Preço</button>
+        </div>
+
+        <!-- Filtro por Marcas -->
+        <div class="filter-group">
+          <div class="filter-title">Marcas</div>
+          <div class="filter-options" id="filter-brands-list">
+            <!-- Gerado via JS -->
+          </div>
+        </div>
+
+        <!-- Filtro por Avaliação Mínima -->
+        <div class="filter-group">
+          <div class="filter-title">Avaliação dos Clientes</div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="radio" name="rating-filter" value="4.8">
+              <span>★ 4.8 ou mais</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="rating-filter" value="4.5">
+              <span>★ 4.5 ou mais</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="rating-filter" value="4.0">
+              <span>★ 4.0 ou mais</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="rating-filter" value="" checked>
+              <span>Todas as notas</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filtro Especial Apenas Ofertas -->
+        <div class="filter-group">
+          <div class="filter-title">Condições Especiais</div>
+          <div class="filter-options">
+            <label class="filter-option">
+              <input type="checkbox" id="filter-only-deals">
+              <span>Apenas com desconto (+25%)</span>
+            </label>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Conteúdo do Catálogo -->
+      <section class="catalog-content">
+        
+        <!-- Topbar com contagem de resultados e seletor de ordenação -->
+        <div class="catalog-topbar">
+          <div class="results-count" id="results-count-text">
+            Mostrando <strong>32 produtos</strong>
+          </div>
+          <div class="sort-box">
+            <label for="sort-select">Ordenar por:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="relevance">Mais Relevantes</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="discount-desc">Maior Desconto</option>
+              <option value="sales-desc">Mais Vendidos</option>
+              <option value="rating-desc">Melhor Avaliados</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid de Produtos Principal -->
+        <div class="products-grid" id="catalog-products-grid">
+          <!-- Preenchido via JavaScript -->
+        </div>
+
+        <!-- Mensagem de Nenhum Produto Encontrado -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <h3>Nenhum produto encontrado</h3>
+          <p>Tente ajustar os filtros ou pesquisar com outros termos.</p>
+          <button class="btn-primary-hero" onclick="filterManager.resetFilters(); renderCatalog();">
+            Ver Todos os Produtos
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Rodapé Comercial Completo -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-col footer-about">
+          <a href="index.html" class="logo" style="color: #fff;">
+            <div class="logo-icon"><i class="fa-solid fa-tag"></i></div>
+            Preço<span style="color: var(--secondary-orange);">Fácil</span>
+          </a>
+          <p>O PreçoFácil é o seu comparador de preços e guia de compras inteligente. Encontre as melhores ofertas das principais lojas online do Brasil e compre economizando.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <ul>
+            <li><a href="contact.html">Sobre o PreçoFácil</a></li>
+            <li><a href="contact.html">Como Funciona</a></li>
+            <li><a href="contact.html">Trabalhe Conosco</a></li>
+            <li><a href="contact.html">Imprensa e Notícias</a></li>
+            <li><a href="contact.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ajuda e Suporte</h4>
+          <ul>
+            <li><a href="contact.html">Central de Ajuda</a></li>
+            <li><a href="contact.html">Dúvidas Frequentes (FAQ)</a></li>
+            <li><a href="contact.html">Termos de Uso</a></li>
+            <li><a href="contact.html">Segurança e Privacidade</a></li>
+            <li><a href="contact.html">Fale Conosco</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categorias Populares</h4>
+          <ul>
+            <li><a href="index.html?cat=celulares">Smartphones e Celulares</a></li>
+            <li><a href="index.html?cat=informatica">Notebooks e PC Gamer</a></li>
+            <li><a href="index.html?cat=tvs">Smart TVs 4K e OLED</a></li>
+            <li><a href="index.html?cat=eletroportateis">Air Fryers e Cafeteiras</a></li>
+            <li><a href="index.html?cat=games">Consoles PS5 e Switch</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 PreçoFácil Marketplace S.A. Todos os direitos reservados. CNPJ 00.000.000/0001-00
+        </div>
+        <div class="payment-icons">
+          <i class="fa-brands fa-cc-visa" title="Visa"></i>
+          <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+          <i class="fa-brands fa-pix" title="Pix Instantâneo"></i>
+          <i class="fa-solid fa-barcode" title="Boleto Bancário"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer Lateral do Carrinho -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Seu Carrinho</h3>
+        <button class="btn-close-cart" onclick="cartManager.closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items-body" id="cart-items-container">
+        <!-- Renderizado dinamicamente via cartManager -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-summary-line">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">R$ 0,00</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>Frete estimado:</span>
+          <span id="cart-shipping" style="color: var(--accent-green); font-weight: 700;">GRÁTIS</span>
+        </div>
+        <div class="cart-summary-line total">
+          <span>Total:</span>
+          <span id="cart-total" style="color: var(--primary-blue);">R$ 0,00</span>
+        </div>
+        <a href="cart.html" class="btn-checkout">Finalizar Compra</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button class="btn-back-to-top" id="btn-back-to-top" aria-label="Voltar ao Topo">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Módulos de Script -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Inicialização da Home: Carregar menus de categorias, ofertas e catálogo
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoryMenu();
+      renderCategoryFilterList();
+      renderDealsSection();
+      initFiltersListeners();
+
+      // Checa parâmetros de URL (ex: ?cat=celulares ou ?search=galaxy)
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get('cat');
+      const searchParam = urlParams.get('search');
+
+      if (catParam) {
+        filterManager.setCategory(catParam);
+        highlightCategory(catParam);
+      }
+      if (searchParam) {
+        filterManager.setSearch(searchParam);
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.value = searchParam;
+      }
+
+      renderCatalog();
+    });
+
+    function renderCategoryMenu() {
+      const navContainer = document.getElementById('nav-categories-container');
+      CATEGORIES.forEach(cat => {
+        const a = document.createElement('a');
+        a.href = `index.html?cat=${cat.id}`;
+        a.className = 'nav-cat-item';
+        a.setAttribute('data-cat', cat.id);
+        a.innerHTML = `<i class="fa-solid ${cat.icon}"></i> ${cat.name}`;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          filterManager.setCategory(cat.id);
+          highlightCategory(cat.id);
+          renderCatalog();
+          document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+        });
+        navContainer.appendChild(a);
+      });
+    }
+
+    function highlightCategory(catId) {
+      document.querySelectorAll('.nav-cat-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-cat') === catId);
+      });
+    }
+
+    function renderDealsSection() {
+      const dealsContainer = document.getElementById('deals-grid');
+      const dealProducts = PRODUCTS.filter(p => p.isDealOfTheDay).slice(0, 4);
+      dealsContainer.innerHTML = dealProducts.map(p => createProductCardHTML(p)).join('');
+    }
+
+    function renderCategoryFilterList() {
+      const container = document.getElementById('filter-categories-list');
+      container.innerHTML = `
+        <label class="filter-option">
+          <input type="radio" name="cat-filter" value="todas" ${filterManager.currentCategory === 'todas' ? 'checked' : ''}>
+          <span>Todas as Categorias</span>
+        </label>
+      ` + CATEGORIES.map(cat => `
+        <label class="filter-option">
+          <input type="radio" name="cat-filter" value="${cat.id}" ${filterManager.currentCategory === cat.id ? 'checked' : ''}>
+          <span>${cat.name}</span>
+        </label>
+      `).join('');
+
+      container.querySelectorAll('input[name="cat-filter"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          filterManager.setCategory(e.target.value);
+          highlightCategory(e.target.value);
+          renderBrandFilters();
+          renderCatalog();
+        });
+      });
+
+      renderBrandFilters();
+    }
+
+    function renderBrandFilters() {
+      const container = document.getElementById('filter-brands-list');
+      const brands = filterManager.getAvailableBrands();
+      container.innerHTML = brands.map(brand => `
+        <label class="filter-option">
+          <input type="checkbox" value="${brand}" class="brand-checkbox" ${filterManager.selectedBrands.includes(brand) ? 'checked' : ''}>
+          <span>${brand}</span>
+        </label>
+      `).join('');
+
+      container.querySelectorAll('.brand-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const checked = Array.from(container.querySelectorAll('.brand-checkbox:checked')).map(c => c.value);
+          filterManager.selectedBrands = checked;
+          renderCatalog();
+        });
+      });
+    }
+
+    function initFiltersListeners() {
+      // Faixa de preço
+      document.getElementById('btn-apply-price').addEventListener('click', () => {
+        const min = parseFloat(document.getElementById('filter-price-min').value);
+        const max = parseFloat(document.getElementById('filter-price-max').value);
+        filterManager.minPrice = isNaN(min) ? null : min;
+        filterManager.maxPrice = isNaN(max) ? null : max;
+        renderCatalog();
+      });
+
+      // Avaliação
+      document.querySelectorAll('input[name="rating-filter"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          const val = parseFloat(e.target.value);
+          filterManager.minRating = isNaN(val) ? null : val;
+          renderCatalog();
+        });
+      });
+
+      // Apenas Ofertas
+      document.getElementById('filter-only-deals').addEventListener('change', (e) => {
+        filterManager.onlyDeals = e.target.checked;
+        renderCatalog();
+      });
+
+      // Ordenação
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        filterManager.sortOption = e.target.value;
+        renderCatalog();
+      });
+
+      // Limpar Filtros
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        filterManager.resetFilters();
+        document.getElementById('filter-price-min').value = '';
+        document.getElementById('filter-price-max').value = '';
+        document.getElementById('filter-only-deals').checked = false;
+        highlightCategory('todas');
+        renderCategoryFilterList();
+        renderCatalog();
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-products-grid');
+      const countText = document.getElementById('results-count-text');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = filterManager.apply(PRODUCTS);
+
+      countText.innerHTML = `Mostrando <strong>${filtered.length} produto${filtered.length !== 1 ? 's' : ''}</strong>`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+        grid.innerHTML = filtered.map(p => createProductCardHTML(p)).join('');
+      }
+    }
+  </script>
+</body>
+</html>

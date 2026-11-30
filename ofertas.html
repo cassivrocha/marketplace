@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Ofertas e Descontos Imperdíveis - PreçoFácil</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-tag"></i></div>
+          Preço<span>Fácil</span>
+        </a>
+        <div class="search-wrapper">
+          <div class="search-bar">
+            <input type="text" id="search-input" class="search-input" placeholder="Pesquisar ofertas...">
+            <button class="search-btn" id="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <div class="search-suggestions" id="search-suggestions"></div>
+        </div>
+        <div class="header-actions">
+          <a href="favorites.html" class="action-btn">
+            <div class="action-icon-wrap"><i class="fa-regular fa-heart"></i></div>
+            <span>Favoritos</span>
+          </a>
+          <button class="action-btn" onclick="cartManager.openDrawer()">
+            <div class="action-icon-wrap">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="badge-count" id="cart-count-badge" style="display: none;">0</span>
+            </div>
+            <span>Carrinho</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin: 30px auto 60px;">
+    <!-- Banner de Ofertas -->
+    <div style="background: linear-gradient(135deg, #ff5000 0%, #b82e00 100%); color: #fff; padding: 40px; border-radius: 16px; margin-bottom: 30px; box-shadow: var(--shadow-md);">
+      <span class="hero-tag" style="background: rgba(0,0,0,0.3);">Descontos Reais</span>
+      <h1 style="font-size: 32px; font-weight: 900; margin-bottom: 10px;">Central de Super Ofertas & Liquidações</h1>
+      <p style="color: #ffd8cc; max-width: 600px;">Confira os produtos com os maiores descontos verificados entre as lojas hoje. Economize até 44% em tecnologia, eletrodomésticos e games.</p>
+    </div>
+
+    <!-- Barra de Filtros Rápidos de Oferta -->
+    <div class="catalog-topbar" style="margin-bottom: 24px;">
+      <div style="font-size: 14px; font-weight: 600;">
+        Filtro Rápido:
+        <button class="btn-clear-filters" onclick="filterDeals('todas')" style="margin-left: 8px;">Todos</button>
+        <button class="btn-clear-filters" onclick="filterDeals('celulares')" style="margin-left: 8px;">Celulares</button>
+        <button class="btn-clear-filters" onclick="filterDeals('informatica')" style="margin-left: 8px;">Informática</button>
+        <button class="btn-clear-filters" onclick="filterDeals('eletroportateis')" style="margin-left: 8px;">Eletroportáteis</button>
+        <button class="btn-clear-filters" onclick="filterDeals('audio')" style="margin-left: 8px;">Áudio</button>
+      </div>
+      <div>
+        <span style="font-size: 13px; color: var(--text-secondary);" id="deals-count">Mostrando 12 super ofertas</span>
+      </div>
+    </div>
+
+    <!-- Grid de Ofertas -->
+    <div class="products-grid" id="all-deals-grid">
+      <!-- Renderizado via JS -->
+    </div>
+  </main>
+
+  <!-- Drawer Lateral do Carrinho -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Seu Carrinho</h3>
+        <button class="btn-close-cart" onclick="cartManager.closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items-body" id="cart-items-container"></div>
+      <div class="cart-footer">
+        <div class="cart-summary-line">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">R$ 0,00</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>Frete estimado:</span>
+          <span id="cart-shipping">GRÁTIS</span>
+        </div>
+        <div class="cart-summary-line total">
+          <span>Total:</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+        <a href="cart.html" class="btn-checkout">Finalizar Compra</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <div>© 2026 PreçoFácil Marketplace S.A. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    let currentCat = 'todas';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDealsPage();
+    });
+
+    function filterDeals(cat) {
+      currentCat = cat;
+      renderDealsPage();
+    }
+
+    function renderDealsPage() {
+      const grid = document.getElementById('all-deals-grid');
+      let deals = PRODUCTS.filter(p => p.discount >= 25 || p.isDealOfTheDay);
+
+      if (currentCat !== 'todas') {
+        deals = deals.filter(p => p.category === currentCat);
+      }
+
+      deals.sort((a, b) => b.discount - a.discount);
+
+      document.getElementById('deals-count').textContent = `Mostrando ${deals.length} super ofertas`;
+      grid.innerHTML = deals.map(p => createProductCardHTML(p)).join('');
+    }
+  </script>
+</body>
+</html>

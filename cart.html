@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho de Compras - PreçoFácil</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .cart-page-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 30px;
+      margin: 30px 0 60px;
+    }
+    .cart-table-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cart-summary-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      align-self: start;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 900px) {
+      .cart-page-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar-info">
+    <div class="container">
+      <span><i class="fa-solid fa-shield-halved"></i> Compra Segura e Protegida</span>
+      <span><i class="fa-solid fa-truck-fast"></i> Frete Grátis para compras acima de R$ 500</span>
+      <span><i class="fa-solid fa-headset"></i> <a href="contact.html">Atendimento</a></span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-tag"></i></div>
+          Preço<span>Fácil</span>
+        </a>
+        <div class="search-wrapper">
+          <div class="search-bar">
+            <input type="text" id="search-input" class="search-input" placeholder="Pesquisar ofertas...">
+            <button class="search-btn" id="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <div class="search-suggestions" id="search-suggestions"></div>
+        </div>
+        <div class="header-actions">
+          <a href="favorites.html" class="action-btn">
+            <div class="action-icon-wrap"><i class="fa-regular fa-heart"></i></div>
+            <span>Favoritos</span>
+          </a>
+          <a href="cart.html" class="action-btn" style="color: var(--primary-blue);">
+            <div class="action-icon-wrap">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="badge-count" id="cart-count-badge" style="display: none;">0</span>
+            </div>
+            <span>Carrinho</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo do Carrinho -->
+  <main class="container">
+    <div class="section-header" style="margin-top: 30px;">
+      <h1 class="section-title"><i class="fa-solid fa-bag-shopping" style="color: var(--primary-blue);"></i> Carrinho de Compras</h1>
+      <a href="index.html" class="view-all-link"><i class="fa-solid fa-arrow-left"></i> Continuar Comprando</a>
+    </div>
+
+    <div class="cart-page-layout">
+      
+      <!-- Lista de Itens do Carrinho -->
+      <div class="cart-table-card" id="cart-page-items">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Resumo do Pedido -->
+      <div class="cart-summary-card">
+        <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 20px;">Resumo do Pedido</h3>
+        
+        <div class="cart-summary-line">
+          <span>Subtotal dos produtos:</span>
+          <span id="page-subtotal" style="font-weight: 700;">R$ 0,00</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>Frete calculado:</span>
+          <span id="page-shipping" style="color: var(--accent-green); font-weight: 700;">GRÁTIS</span>
+        </div>
+        <div class="cart-summary-line total">
+          <span>Total a pagar:</span>
+          <span id="page-total" style="color: var(--primary-blue); font-size: 22px;">R$ 0,00</span>
+        </div>
+
+        <button class="btn-checkout" onclick="checkoutSimulate()">
+          <i class="fa-solid fa-lock"></i> Finalizar Pedido
+        </button>
+
+        <div style="margin-top: 20px; font-size: 12px; color: var(--text-muted); text-align: center;">
+          <i class="fa-solid fa-shield-check"></i> Ambiente de demonstração seguro. Nenhum pagamento real será cobrado.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <div>© 2026 PreçoFácil Marketplace S.A. Todos os direitos reservados.</div>
+      <div class="payment-icons">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-pix"></i>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartPage();
+    });
+
+    function renderCartPage() {
+      const container = document.getElementById('cart-page-items');
+      const subtotalEl = document.getElementById('page-subtotal');
+      const shippingEl = document.getElementById('page-shipping');
+      const totalEl = document.getElementById('page-total');
+
+      if (cartManager.cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 60px 20px;">
+            <i class="fa-solid fa-cart-arrow-down" style="font-size: 50px; color: var(--text-muted); margin-bottom: 16px;"></i>
+            <h3>Seu carrinho está vazio no momento</h3>
+            <p style="color: var(--text-secondary); margin: 10px 0 24px;">Que tal conferir as melhores ofertas em destaque na loja?</p>
+            <a href="index.html" class="btn-primary-hero">Explorar Ofertas</a>
+          </div>
+        `;
+        subtotalEl.textContent = formatCurrency(0);
+        shippingEl.textContent = formatCurrency(0);
+        totalEl.textContent = formatCurrency(0);
+        return;
+      }
+
+      container.innerHTML = `
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-color); text-align: left; font-size: 12px; color: var(--text-muted); text-transform: uppercase;">
+              <th style="padding: 12px 0;">Produto</th>
+              <th style="padding: 12px;">Qtd</th>
+              <th style="padding: 12px; text-align: right;">Preço Unit.</th>
+              <th style="padding: 12px; text-align: right;">Total</th>
+              <th style="padding: 12px; text-align: center;">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cartManager.cart.map(item => `
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 16px 0; display: flex; align-items: center; gap: 14px;">
+                  <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: contain; border: 1px solid var(--border-color); border-radius: 6px; padding: 4px;">
+                  <div>
+                    <a href="product.html?id=${item.id}" style="font-weight: 600; font-size: 14px; color: var(--text-primary);">${item.name}</a>
+                    <div style="font-size: 11px; color: var(--accent-green);"><i class="fa-solid fa-check"></i> Em estoque</div>
+                  </div>
+                </td>
+                <td style="padding: 16px;">
+                  <div class="cart-qty-ctrls">
+                    <button class="qty-btn" onclick="updateAndRender(${item.id}, -1)">-</button>
+                    <span class="qty-val">${item.quantity}</span>
+                    <button class="qty-btn" onclick="updateAndRender(${item.id}, 1)">+</button>
+                  </div>
+                </td>
+                <td style="padding: 16px; text-align: right; font-size: 14px; color: var(--text-secondary);">${formatCurrency(item.price)}</td>
+                <td style="padding: 16px; text-align: right; font-weight: 800; font-size: 15px; color: var(--primary-blue);">${formatCurrency(item.price * item.quantity)}</td>
+                <td style="padding: 16px; text-align: center;">
+                  <button onclick="removeAndRender(${item.id})" style="color: #ef4444; font-size: 16px;" title="Remover"><i class="fa-solid fa-trash-can"></i></button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      const shipping = cartManager.getTotalShipping();
+      subtotalEl.textContent = formatCurrency(cartManager.getSubtotal());
+      shippingEl.textContent = shipping === 0 ? 'GRÁTIS' : formatCurrency(shipping);
+      totalEl.textContent = formatCurrency(cartManager.getTotal());
+    }
+
+    function updateAndRender(id, delta) {
+      cartManager.updateQuantity(id, delta);
+      renderCartPage();
+    }
+
+    function removeAndRender(id) {
+      cartManager.removeItem(id);
+      renderCartPage();
+    }
+
+    function checkoutSimulate() {
+      if (cartManager.cart.length === 0) {
+        showToast('Adicione produtos ao carrinho antes de finalizar!', 'info');
+        return;
+      }
+      showToast('🎉 Pedido demonstrativo realizado com sucesso! Obrigado por testar o PreçoFácil.');
+      cartManager.cart = [];
+      cartManager.saveCart();
+      setTimeout(() => {
+        renderCartPage();
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

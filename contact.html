@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Atendimento e Contato - PreçoFácil</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-tag"></i></div>
+          Preço<span>Fácil</span>
+        </a>
+        <div class="header-actions">
+          <a href="index.html" class="action-btn">
+            <i class="fa-solid fa-house"></i>
+            <span>Voltar à Home</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin: 40px auto 60px; max-width: 800px;">
+    <div style="background: #ffffff; border-radius: 16px; border: 1px solid var(--border-color); padding: 36px; box-shadow: var(--shadow-sm);">
+      <h1 style="font-size: 26px; font-weight: 800; margin-bottom: 12px; color: var(--primary-blue);">
+        <i class="fa-solid fa-headset"></i> Central de Atendimento e Suporte
+      </h1>
+      <p style="color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6;">
+        Tem alguma dúvida sobre como funciona a comparação de preços, prazos de entrega das lojas parceiras ou quer anunciar no PreçoFácil? Envie sua mensagem abaixo.
+      </p>
+
+      <form id="contact-form" onsubmit="event.preventDefault(); handleContactSubmit();" style="display: flex; flex-direction: column; gap: 16px;">
+        <div>
+          <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Seu Nome Completo</label>
+          <input type="text" id="contact-name" class="price-input-box" required placeholder="Ex: Maria Silva" style="padding: 10px;">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">E-mail de Contato</label>
+          <input type="email" id="contact-email" class="price-input-box" required placeholder="maria@email.com" style="padding: 10px;">
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Assunto</label>
+          <select class="price-input-box" style="padding: 10px;">
+            <option>Dúvida sobre Comparação de Preços</option>
+            <option>Sugestão de Nova Loja Parceira</option>
+            <option>Problemas com Pedido em Loja Externa</option>
+            <option>Outros Assuntos</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Mensagem</label>
+          <textarea class="price-input-box" rows="5" required placeholder="Descreva sua dúvida ou solicitação..." style="padding: 10px;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary-hero" style="width: 220px; text-align: center; justify-content: center;">
+          <i class="fa-solid fa-paper-plane"></i> Enviar Mensagem
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <div>© 2026 PreçoFácil Marketplace S.A. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script>
+    function handleContactSubmit() {
+      const name = document.getElementById('contact-name').value;
+      showToast(`Obrigado pelo contato, ${name}! Mensagem registrada com sucesso.`);
+      document.getElementById('contact-form').reset();
+    }
+  </script>
+</body>
+</html>

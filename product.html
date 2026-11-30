@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador de Preços - PreçoFácil</title>
+  <meta name="description" content="Compare preços entre as principais lojas, veja o histórico de valores e economize no PreçoFácil.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar-info">
+    <div class="container">
+      <span><i class="fa-solid fa-shield-halved"></i> Comparador 100% Gratuito e Seguro</span>
+      <span>Economize tempo e dinheiro comparando as maiores lojas</span>
+      <span><i class="fa-solid fa-headset"></i> <a href="contact.html">Central de Ajuda</a></span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container">
+        
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-tag"></i></div>
+          Preço<span>Fácil</span>
+        </a>
+
+        <div class="header-location">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <span>Enviar para</span>
+            <strong>São Paulo 01310-100</strong>
+          </div>
+        </div>
+
+        <div class="search-wrapper">
+          <div class="search-bar">
+            <input type="text" id="search-input" class="search-input" placeholder="O que você está procurando?">
+            <button class="search-btn" id="btn-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Buscar</span>
+            </button>
+          </div>
+          <div class="search-suggestions" id="search-suggestions"></div>
+        </div>
+
+        <div class="header-actions">
+          <a href="contact.html" class="action-btn">
+            <div class="action-icon-wrap"><i class="fa-regular fa-user"></i></div>
+            <span>Minha Conta</span>
+          </a>
+
+          <a href="favorites.html" class="action-btn">
+            <div class="action-icon-wrap">
+              <i class="fa-regular fa-heart"></i>
+              <span class="badge-count" id="fav-count-badge" style="display: none;">0</span>
+            </div>
+            <span>Favoritos</span>
+          </a>
+
+          <button class="action-btn" onclick="cartManager.openDrawer()">
+            <div class="action-icon-wrap">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="badge-count" id="cart-count-badge" style="display: none;">0</span>
+            </div>
+            <span>Carrinho</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo de Detalhes do Produto e Comparador -->
+  <main class="container product-detail-page" id="product-detail-view">
+    
+    <!-- Breadcrumb de Navegação -->
+    <div class="breadcrumb" id="product-breadcrumb">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+      <a href="index.html" id="bc-category">Categoria</a>
+      <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+      <span id="bc-name">Nome do Produto</span>
+    </div>
+
+    <!-- Bloco Principal com Galeria e Informações de Compra -->
+    <div class="product-detail-main">
+      
+      <!-- Galeria -->
+      <div class="detail-gallery">
+        <div class="main-img-box">
+          <img id="detail-main-img" src="" alt="Produto">
+        </div>
+        <div class="thumbnails-row" id="detail-thumbnails">
+          <!-- Miniaturas -->
+        </div>
+      </div>
+
+      <!-- Informações e Compra -->
+      <div class="detail-info">
+        <div class="detail-brand" id="detail-brand">MARCA</div>
+        <h1 class="detail-title" id="detail-title">Nome do Produto Completo</h1>
+
+        <div class="detail-rating">
+          <div class="stars" id="detail-stars">
+            <i class="fa-solid fa-star"></i>
+            <strong id="detail-rating-num">4.9</strong>
+          </div>
+          <span class="reviews-qty" id="detail-reviews-num">(1200 avaliações de clientes verificados)</span>
+          <span style="color: var(--accent-green); font-size: 12px; font-weight: 700;">
+            <i class="fa-solid fa-check-double"></i> Produto Original
+          </span>
+        </div>
+
+        <p class="detail-desc" id="detail-desc">
+          Descrição completa do produto.
+        </p>
+
+        <!-- Caixa de Destaque com o Menor Preço Encontrado -->
+        <div class="best-price-box">
+          <span class="best-price-badge"><i class="fa-solid fa-medal"></i> MENOR PREÇO ENCONTRADO</span>
+          <div class="best-price-row">
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted); text-decoration: line-through;" id="detail-orig-price">De R$ 0,00</div>
+              <div class="best-price-val" id="detail-best-price">R$ 0,00</div>
+              <div class="best-store-name" id="detail-best-store">Vendido e entregue por Loja</div>
+            </div>
+            <div style="text-align: right;">
+              <span class="card-badge-discount" id="detail-discount-badge" style="position: static; font-size: 14px; padding: 6px 12px;">
+                -0% OFF
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="detail-actions">
+          <button class="btn-add-cart-lg" id="btn-add-cart">
+            <i class="fa-solid fa-cart-plus"></i> Adicionar ao Carrinho
+          </button>
+          <button class="btn-fav-lg" id="btn-toggle-fav">
+            <i class="fa-regular fa-heart"></i> Favoritar
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COMPARADOR DE PREÇOS ENTRE LOJAS (REQUISITO 7) -->
+    <section class="comparison-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-scale-balanced" style="color: var(--primary-blue);"></i> Comparação de Preços entre Lojas
+        </h2>
+        <span style="font-size: 12px; color: var(--text-muted);">Dados demonstrativos atualizados em tempo real</span>
+      </div>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Loja Parceira</th>
+            <th>Prazo de Entrega</th>
+            <th>Frete</th>
+            <th>Preço à Vista</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="comparison-tbody">
+          <!-- Lojas renderizadas via JS -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- HISTÓRICO ILUSTRATIVO DE PREÇOS -->
+    <section class="history-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-chart-line" style="color: var(--accent-green);"></i> Histórico de Preços (Últimos 6 meses)
+        </h2>
+        <span style="font-size: 12px; color: var(--accent-green); font-weight: 700;">
+          <i class="fa-solid fa-circle-check"></i> Este produto está no menor preço histórico!
+        </span>
+      </div>
+
+      <div class="history-bars" id="history-bars-container">
+        <!-- Barras de evolução de preço geradas via JS -->
+      </div>
+    </section>
+
+    <!-- ESPECIFICAÇÕES TÉCNICAS -->
+    <section class="comparison-section">
+      <h2 class="section-title" style="margin-bottom: 20px;">
+        <i class="fa-solid fa-list-check" style="color: var(--primary-blue);"></i> Especificações Técnicas
+      </h2>
+      <table class="specs-table" id="specs-tbody">
+        <!-- Especificações -->
+      </table>
+    </section>
+
+    <!-- PRODUTOS SEMELHANTES RECOMENDADOS -->
+    <section class="section-deals" style="margin-top: 40px;">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-thumbs-up" style="color: var(--secondary-orange);"></i> Quem viu este produto também comprou
+        </h2>
+      </div>
+      <div class="products-grid" id="similar-products-grid">
+        <!-- Produtos da mesma categoria -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="index.html" class="logo" style="color: #fff;">
+            <div class="logo-icon"><i class="fa-solid fa-tag"></i></div>
+            Preço<span style="color: var(--secondary-orange);">Fácil</span>
+          </a>
+          <p>O melhor comparador inteligente do Brasil. Economize comparando mais de 30 grandes varejistas online.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <ul>
+            <li><a href="contact.html">Sobre Nós</a></li>
+            <li><a href="contact.html">Como Funciona</a></li>
+            <li><a href="contact.html">Privacidade</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="contact.html">Central de Ajuda</a></li>
+            <li><a href="contact.html">Termos de Uso</a></li>
+            <li><a href="contact.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categorias</h4>
+          <ul>
+            <li><a href="index.html?cat=celulares">Celulares</a></li>
+            <li><a href="index.html?cat=informatica">Informática</a></li>
+            <li><a href="index.html?cat=games">Games</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 PreçoFácil Marketplace S.A. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer Lateral do Carrinho -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Seu Carrinho</h3>
+        <button class="btn-close-cart" onclick="cartManager.closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items-body" id="cart-items-container"></div>
+      <div class="cart-footer">
+        <div class="cart-summary-line">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">R$ 0,00</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>Frete estimado:</span>
+          <span id="cart-shipping">GRÁTIS</span>
+        </div>
+        <div class="cart-summary-line total">
+          <span>Total:</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+        <a href="cart.html" class="btn-checkout">Finalizar Compra</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-back-to-top" id="btn-back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = urlParams.get('id') || 1;
+      const product = getProductById(prodId) || PRODUCTS[0];
+
+      renderProductDetails(product);
+    });
+
+    function renderProductDetails(p) {
+      document.title = `${p.shortName || p.name} - Compare Preços no PreçoFácil`;
+
+      // Breadcrumb
+      document.getElementById('bc-category').textContent = p.category.toUpperCase();
+      document.getElementById('bc-category').href = `index.html?cat=${p.category}`;
+      document.getElementById('bc-name').textContent = p.shortName || p.name;
+
+      // Imagem e Galeria
+      const mainImg = document.getElementById('detail-main-img');
+      mainImg.src = p.image;
+      mainImg.alt = p.name;
+
+      const thumbsContainer = document.getElementById('detail-thumbnails');
+      const gallery = p.gallery || [p.image];
+      thumbsContainer.innerHTML = gallery.map((img, i) => `
+        <img src="${img}" class="thumbnail-item ${i === 0 ? 'active' : ''}" onclick="changeDetailImage(this, '${img}')" alt="Foto ${i+1}">
+      `).join('');
+
+      // Textos e Notas
+      document.getElementById('detail-brand').textContent = p.brand;
+      document.getElementById('detail-title').textContent = p.name;
+      document.getElementById('detail-desc').textContent = p.description;
+      document.getElementById('detail-rating-num').textContent = p.rating.toFixed(1);
+      document.getElementById('detail-reviews-num').textContent = `(${p.reviewsCount} avaliações)`;
+
+      // Preços
+      document.getElementById('detail-orig-price').textContent = `De ${formatCurrency(p.originalPrice)}`;
+      document.getElementById('detail-best-price').textContent = formatCurrency(p.currentPrice);
+      document.getElementById('detail-discount-badge').textContent = `-${p.discount}% OFF`;
+
+      // Menor Loja
+      const stores = p.stores || [{ storeId: 'amazon', price: p.currentPrice, shipping: 0 }];
+      const sortedStores = [...stores].sort((a, b) => a.price - b.price);
+      const lowestStore = sortedStores[0];
+      const lowestStoreData = getStoreById(lowestStore.storeId);
+      document.getElementById('detail-best-store').innerHTML = `Menor valor em <strong>${lowestStoreData.name}</strong> (${lowestStoreData.shippingTime})`;
+
+      // Botões de Ação
+      const btnAddCart = document.getElementById('btn-add-cart');
+      btnAddCart.onclick = () => cartManager.addItem(p.id);
+
+      const btnFav = document.getElementById('btn-toggle-fav');
+      updateFavBtn(btnFav, p.id);
+      btnFav.onclick = () => {
+        cartManager.toggleFavorite(p.id);
+        updateFavBtn(btnFav, p.id);
+      };
+
+      // Tabela de Comparação de Preços entre Lojas
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = sortedStores.map((s, index) => {
+        const store = getStoreById(s.storeId);
+        const isLowest = index === 0;
+        return `
+          <tr>
+            <td>
+              <div class="store-col">
+                <span class="store-logo-ico">${store.logo}</span>
+                <div>
+                  <div>${store.name} <span class="store-badge-tag">${store.badge}</span></div>
+                  <div style="font-size: 11px; color: #f59e0b;">★ ${store.rating}</div>
+                </div>
+              </div>
+            </td>
+            <td><i class="fa-solid fa-truck"></i> ${store.shippingTime}</td>
+            <td>${s.shipping === 0 ? '<strong style="color: var(--accent-green);">Grátis</strong>' : formatCurrency(s.shipping)}</td>
+            <td>
+              <div class="price-col ${isLowest ? 'lowest' : ''}">
+                ${formatCurrency(s.price)}
+                ${isLowest ? '<span class="lowest-tag">MENOR PREÇO</span>' : ''}
+              </div>
+            </td>
+            <td>
+              <button class="btn-goto-store" onclick="showToast('Redirecionando para a loja oficial ${store.name}...'); cartManager.addItem(${p.id});">
+                Ir para a loja <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Histórico de Preços (Barras proporcionais)
+      const historyBars = document.getElementById('history-bars-container');
+      const history = p.priceHistory || [
+        { date: 'Há 3 meses', price: p.originalPrice },
+        { date: 'Mês passado', price: p.originalPrice * 0.9 },
+        { date: 'Atual', price: p.currentPrice }
+      ];
+      const maxPrice = Math.max(...history.map(h => h.price));
+
+      historyBars.innerHTML = history.map((h, i) => {
+        const heightPct = Math.round((h.price / maxPrice) * 100);
+        const isCurrent = i === history.length - 1;
+        return `
+          <div class="history-bar-col">
+            <span class="history-val">${formatCurrency(h.price)}</span>
+            <div class="history-bar-fill ${isCurrent ? 'current' : ''}" style="height: ${heightPct}%;"></div>
+            <span class="history-label">${h.date}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Especificações Técnicas
+      const specsTable = document.getElementById('specs-tbody');
+      if (p.specs) {
+        specsTable.innerHTML = Object.entries(p.specs).map(([key, val]) => `
+          <tr>
+            <td>${key}</td>
+            <td><strong>${val}</strong></td>
+          </tr>
+        `).join('');
+      } else {
+        specsTable.innerHTML = '<tr><td colspan="2">Especificações completas conforme manual do fabricante.</td></tr>';
+      }
+
+      // Produtos Semelhantes
+      const similarGrid = document.getElementById('similar-products-grid');
+      const similar = PRODUCTS.filter(item => item.category === p.category && item.id !== p.id).slice(0, 4);
+      similarGrid.innerHTML = similar.map(s => createProductCardHTML(s)).join('');
+    }
+
+    function changeDetailImage(thumb, src) {
+      document.getElementById('detail-main-img').src = src;
+      document.querySelectorAll('.thumbnail-item').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    }
+
+    function updateFavBtn(btn, prodId) {
+      const isFav = cartManager.isFavorite(prodId);
+      btn.innerHTML = `<i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart" style="${isFav ? 'color: #ef4444;' : ''}"></i> ${isFav ? 'Salvo nos Favoritos' : 'Favoritar'}`;
+    }
+  </script>
+</body>
+</html>
